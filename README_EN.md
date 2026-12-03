@@ -77,7 +77,7 @@ All three local voice models use the same [installer and shared-host environment
 
 > **Lead｜Four steps to a finished video.** Load a workflow, plan the shots, generate prompts, then run and export.
 
-![Creative loop overview](./文档/插图/创作总流程_EN.svg)
+![Creative loop overview](创作总流程_EN.svg)
 
 *Fig 2.1｜The minimum loop from materials and shot list to prompts and finished video.*
 
@@ -107,7 +107,7 @@ Click ComfyUI’s **Run**. Results appear in **视频制作**, where you can tri
 
 `Skills/` is the creative-rules library shipped with the plugin. During planning the AI picks shared capabilities, specialty rules and task skills automatically from the video brief — you never choose skills by hand.
 
-![Skills layers](./文档/插图/Skills分层_EN.svg)
+![Skills layers](Skills分层_EN.svg)
 
 *Fig 3.1｜Creative references are assembled by task and stage; the program owns requests, scheduling, checks and saving.*
 
@@ -184,7 +184,7 @@ This works best with **渐变过渡** turned off:
 2. Enable **运行** only for the target segment, disable the others, and keep **重新生成编号** unchanged.
 3. Run the workflow. The target is regenerated and the others reuse matching results.
 
-![Single-segment reuse](./文档/插图/单段结果复用_EN.svg)
+![Single-segment reuse](单段结果复用_EN.svg)
 
 *Fig 5.1｜The target segment is regenerated, other segments reuse matching results, and everything is joined into the finished video.*
 
