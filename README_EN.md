@@ -77,13 +77,13 @@ All three local voice models use the same [installer and shared-host environment
 
 > **Lead｜Four steps to a finished video.** Load a workflow, plan the shots, generate prompts, then run and export.
 
-![Creative loop overview](创作总流程_EN.svg)
+![Creative loop overview](./文档/插图/创作总流程_EN.svg)
 
 *Fig 2.1｜The minimum loop from materials and shot list to prompts and finished video.*
 
 ### 1. Load a workflow
 
-Load the [basic workflow](./workflows/AI长视频规划师V3.6.json), select your downloaded models, and open the **AI视频规划师** panel at the bottom.
+Load the [basic workflow](./workflows/AI长视频规划师.json), select your downloaded models, and open the **AI视频规划师** panel at the bottom.
 
 ### 2. Plan your shots
 
@@ -107,7 +107,7 @@ Click ComfyUI’s **Run**. Results appear in **视频制作**, where you can tri
 
 `Skills/` is the creative-rules library shipped with the plugin. During planning the AI picks shared capabilities, specialty rules and task skills automatically from the video brief — you never choose skills by hand.
 
-![Skills layers](Skills分层_EN.svg)
+![Skills layers](./文档/插图/Skills分层_EN.svg)
 
 *Fig 3.1｜Creative references are assembled by task and stage; the program owns requests, scheduling, checks and saving.*
 
@@ -123,7 +123,7 @@ Click ComfyUI’s **Run**. Results appear in **视频制作**, where you can tri
 
 - Recognises ideas, novels, scripts, explainers and product briefs, then sets the planning route and rewrite approach.
 - Arranges content structure, episodes, scenes, shot order, duration, dialogue capacity and what is actually executable.
-- Designs characters, locations, props, action causality, camera language, reference sheets and spatial rehearsal.
+- Designs characters, locations, props, action causality, camera language and reference sheets.
 - Handles character and location continuity, dialogue and sound, model fit and finished-video problem prevention.
 - When a fixed narrative skeleton is needed it can supply macro structures such as the **模版公式** (template formula), without overriding your established facts or main structure.
 
@@ -170,6 +170,18 @@ Clearing planning materials also removes their draft bindings. After re-uploadin
 
 > **One-line takeaway｜Planning materials inform the content, segment references drive generation, production clips serve editing.**
 
+### Data and storage paths
+
+Runtime data is kept in three places:
+
+| Location | Default path | Contents |
+|---|---|---|
+| **Config** | `%LOCALAPPDATA%/ComfyUI-AI-Video-Planner/` | `paths.json`, model settings, Skills settings, and the voice-preset index |
+| **Input root** | `ComfyUI/input/ComfyUI-AI-Video-Planner/` | Media, transaction records, local references, and voice-preset assets |
+| **Output root** | `ComfyUI/output/ComfyUI-AI-Video-Planner/` | Plans, projects, tasks, caches, logs, staging, diagnostics, and deliveries |
+
+Open **ComfyUI Settings → 🎬 AI视频规划师 → Storage & Paths** to inspect usage, change the input/output roots, migrate old data, or clean runtime directories. Paths refer to the computer running ComfyUI. Changing a root does not move existing data automatically; run migration separately. Plan JSON files are stored under `plans/` in the output root.
+
 ---
 
 ## 05Edit one segment and reuse results
@@ -178,17 +190,17 @@ Clearing planning materials also removes their draft bindings. After re-uploadin
 
 ### Rework one segment
 
-This works best with **渐变过渡** turned off:
+This works best with **衔接上段** turned off:
 
 1. Change the target segment’s prompt or references; leave the others unchanged.
 2. Enable **运行** only for the target segment, disable the others, and keep **重新生成编号** unchanged.
 3. Run the workflow. The target is regenerated and the others reuse matching results.
 
-![Single-segment reuse](单段结果复用_EN.svg)
+![Single-segment reuse](./文档/插图/单段结果复用_EN.svg)
 
 *Fig 5.1｜The target segment is regenerated, other segments reuse matching results, and everything is joined into the finished video.*
 
-**运行** allows generation but does not force a redo. With **渐变过渡** enabled, changing an earlier segment may affect later ones; toggling this option also changes result matching and requires regeneration.
+**运行** allows generation but does not force a redo. With **衔接上段** enabled, neighbouring segments are generated as one chained group, so changing an earlier segment affects the rest of that group; any change inside a group forces the whole group to regenerate; toggling this option also changes result matching and requires regeneration.
 
 > **One-line takeaway｜Change only the target segment and keep every other matching condition unchanged.**
 
@@ -230,7 +242,7 @@ The standalone **全景取景** node loads an equirectangular panorama and outpu
 | **放大和重绘** | Connect the main node’s **初采产物** to **放大和重绘**, choose an upscale or redraw mode, and run |
 | **SelfLift acceleration** | Connect **SelfLift配置** to the main node, use `euler`, and generate at a smaller size before finishing at full resolution |
 
-Put H3 upscaling weights in `ComfyUI/models/latent_upscale_models/` and pixel upscalers in `ComfyUI/models/upscale_models/`. See the [redraw and upscale workflow](./workflows/重绘放大加速版V3.6.json).
+Put H3 upscaling weights in `ComfyUI/models/latent_upscale_models/` and pixel upscalers in `ComfyUI/models/upscale_models/`.
 
 > **One-line takeaway｜Enable acceleration and upscaling only when needed, and confirm with a short clip first.**
 
@@ -283,7 +295,29 @@ Report problems in [Issues](https://github.com/a63976659/ComfyUI-AI-Video-Planne
 
 See the guide above for current instructions.
 
-**2026-12-03**: Added the Step-5 model for AI planning, timeline rewriting, and prompt optimization. Older setups receive it automatically. IndexTTS now checks its version and asks for reinstallation when it does not match. Image generation now finds local model files automatically. Image workflows can be saved directly or exported before use. Added Seed TTS 3.0 cloud voices with 69 official voices, previews, voice cloning, and voice design.
+**2026-12-15**: The basic workflow has been updated with a preview image. Old data is moved into Chinese-named folders automatically, with progress shown during the move and after refreshing the page. Prompt improvement now keeps the user's explicit requests to use audio and match mouth movements instead of dropping or reversing them. Personal reference recordings can be reused with more voice models, and unavailable voices are explained more clearly.
+
+**2026-12-14**: Voice generation now includes “Compose selected recordings,” letting you set the gap, preview the result, and add it as one audio clip. SelfLift acceleration supports multiple audio files, chained generation keeps only enabled clips, and uploaded audio shows its duration.
+
+**2026-12-13**: Replacing reference audio now updates the dialogue voice too, and clearing materials no longer removes voices by mistake. Overlapping or out-of-range dialogue is flagged early, audio previews show playback time, and editing different nodes no longer interferes with each other.
+
+**2026-12-12**: Video Production previews now load only when you press play, reducing computer load. Timeline zoom is steadier, and shot lengths outside 0–120 seconds are flagged early.
+
+**2026-12-11**: AI planning now handles fewer items at once by default, avoiding overload. Character, location, and prop references are designed separately to reduce mix-ups, and location images no longer include people or story actions.
+
+**2026-12-09**: With **衔接上段** enabled, neighbouring clips are generated together for smoother transitions. Aspect-ratio text is no longer mistaken for time, too many references are fixed automatically once, changed groups are regenerated while unchanged groups are reused, the old 600-request and 120-episode limits are removed, and timeline buttons show the correct state.
+
+**2026-12-08**: Spatial sketches are back to a simple single-scene, single-moment image. Planning reconnects after refresh or restart, storyboard regeneration cancels after a long disconnect, old auxiliary images no longer leak into results, and reminder sounds do not play repeatedly.
+
+**2026-12-07**: The timeline shows whether each clip reused an existing result, was regenerated, or was skipped, and old statuses clear after timeline changes. Exporting to a missing folder creates it automatically.
+
+**2026-12-06**: “Re-time by dialogue” only adjusts clips with voice audio; others stay unchanged, and durations round up to 0.5 seconds with a 0.5-second minimum. A new Video Production run clears previous settings, results from the same run can still be added, and full-segment regeneration no longer keeps old edits.
+
+**2026-12-05**: Planning images are sent only when needed, and reference images can be queued and edited with “Edit appearance.” The basic workflow is now V4.9, step 4 can regenerate storyboards alone while keeping the originals on failure, saving long series and opening old data are more reliable, and local voice setup checks versions and keeps damaged installations instead of deleting them. Reopening Voice Timing restores audio, batch voice jobs notify on completion, lists are smoother, missing audio tracks are flagged, and the shortest waits are now 300 seconds for AI generation and 600 seconds for video generation.
+
+**2026-12-04**: Fixed Step-5 planning false blocks, incomplete output, and empty required fields; idea and script inputs passed full testing. Step-5 output is more consistent, unnecessary lookups are reduced, repeated requests are faster and cheaper, and records of each run are kept on success, failure, timeout, or stop.
+
+**2026-12-03**: Added Step-5 for AI planning, timeline rewriting, and prompt improvement, with automatic upgrades for older setups. Added Seed TTS 3.0 cloud voices with 69 official voices, previews, cloning, and voice design. IndexTTS checks its version on install, image generation finds local model files automatically, and all settings, materials, plans, logs, and outputs now share one storage page with tools to move old data and clean unneeded files.
 
 **2026-12-02**: Added a voice library with filters for gender, age, language, scene, and more. You can save personal voices, clone voices, and use preview files for local cloning. Added Breeze-TTS-2 local speech with synthesis, voice design, cloning, and performance control. Audio settings now manage official, Qwen3-TTS, IndexTTS-2.5, and Breeze-TTS-2 in one place.
 
